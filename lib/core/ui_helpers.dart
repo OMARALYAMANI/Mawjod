@@ -1,7 +1,23 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 
 import '../models/report.dart';
 import 'theme.dart';
+
+/// يفكّ تشفير صورة مخزّنة كـ data URI (base64) داخل Firestore، أو null لغيرها.
+Uint8List? dataImageBytes(String url) {
+  const marker = 'base64,';
+  if (!url.startsWith('data:image')) return null;
+  final i = url.indexOf(marker);
+  if (i == -1) return null;
+  try {
+    return base64Decode(url.substring(i + marker.length));
+  } catch (_) {
+    return null;
+  }
+}
 
 /// أيقونة مناسبة لكل تصنيف صنف.
 IconData categoryIcon(String category) {

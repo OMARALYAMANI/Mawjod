@@ -1,82 +1,96 @@
 # موجود (Mawjod) 📍
 
-تطبيق المفقودات لطلاب جامعة الملك فهد للبترول والمعادن (KFUPM) — مبني بـ **Flutter**.
-يُمكّن الطالب من الإبلاغ عن غرض مفقود (صورة + صنف + موقع)، وتصفّح المفقودات، والتواصل مع الناشر مباشرة (اتصال / واتساب).
-
-> 📄 وثائق المشروع: [`BRD.md`](BRD.md) · تصميم المرحلة 2: `GroupXX_Phase2_Design.docx`
+تطبيق المفقودات لطلاب جامعة الملك فهد للبترول والمعادن (KFUPM) — **Flutter + Firebase**.
+يُمكّن الطالب من الإبلاغ عن غرض مفقود (صورة + صنف + موقع)، تصفّح المفقودات، والتواصل مع الناشر مباشرة (اتصال / واتساب).
 
 ---
 
-## 🎯 الغرض (Project Purpose)
-الطلاب يفقدون أغراضهم في مباني الجامعة ومرافقها، والقنوات الحالية (مجموعة تليجرام) غير فعّالة. «موجود» يجمع بلاغات المفقودات في مكان واحد منظّم وقابل للتصفية، ويربط من فقد غرضاً بمن قد يجده.
+## 🎯 المشكلة والحل
+الطلاب يفقدون أغراضهم في مباني الجامعة، والقنوات الحالية (مجموعة تليجرام) غير منظّمة وغير فعّالة. «موجود» يجمع بلاغات المفقودات في مكان واحد منظّم وقابل للتصفية مع تخزين سحابي لحظي، ويربط من فقد غرضاً بمن قد يجده.
 
-## ▶️ التشغيل والاختبار (Setup / Run)
+## ✅ المميزات وحالتها (Final Status)
+**أساسية (كلها مكتملة):**
+- [x] تسجيل دخول / إنشاء حساب مقيّد بإيميل الجامعة `@kfupm.edu.sa` (Firebase Auth) + حفظ الجلسة.
+- [x] إنشاء بلاغ: صورة حقيقية (كاميرا/معرض) + صنف + موقع + ملاحظات، مع تحقّق — يُحفظ في Firestore ويظهر فوراً.
+- [x] قائمة المفقودات من Firestore مع تصفية حسب الصنف.
+- [x] تفاصيل البلاغ + تواصل مباشر (اتصال `tel:` / واتساب `wa.me`).
+- [x] بلاغاتي: توسيع، زر «وجدته» (الحالة → «تم العثور عليه»)، حذف.
+- [x] تعديل الملف الشخصي (الاسم/الجوال) في Firestore.
+- [x] خيار «لست متأكداً من المكان» (موقع تقريبي/غير محدّد).
+
+**اختيارية:** الإشعارات (شاشة عرض — *غير مكتملة*: منطق المطابقة التلقائية لم يُنفّذ).
+
+## ▶️ التشغيل (Setup / Run)
 ```bash
 flutter pub get
-flutter run        # أو: flutter run -d chrome
-flutter test       # تشغيل اختبارات الوحدة
+flutter run        # Android / iOS / Chrome
 ```
-**حساب تجريبي جاهز لاختبار الدكتور** (مزروع تلقائياً عند أول تشغيل):
-- الإيميل: `s202249820@kfupm.edu.sa`
-- كلمة المرور: `123456`
+> يتطلب إعداد Firebase مرة واحدة (أدناه). لا توجد أسرار (secrets) في المستودع؛ إعدادات Firebase للعميل معرّفات عامة، والأمان مفروض عبر قواعد Firestore/Storage.
 
-يمكن أيضاً إنشاء حساب جديد بأي إيميل ينتهي بـ `@kfupm.edu.sa`.
-
-## ✅ مميزات Phase 3 المنفّذة (Implemented Features)
-- [x] **المصادقة:** تسجيل دخول + إنشاء حساب (مقيّد بإيميل الجامعة) مع **حفظ الجلسة** (تبقى بعد إغلاق التطبيق).
-- [x] **إنشاء بلاغ (تدفّق كامل end-to-end):** إدخال + تحقّق → حفظ في المستودع → ظهور فوري في القائمة.
-- [x] **قائمة المفقودات:** قراءة من المستودع، تصفية حسب الصنف، الأحدث أولاً.
-- [x] **بلاغاتي:** توسيع الكارت للتفاصيل، زر «وجدته» يحوّل الحالة إلى «تم العثور عليه»، وحذف.
-- [x] **تفاصيل البلاغ:** صورة + اتصال (`tel:`) + واتساب (`wa.me`).
-- [x] **خيار «لست متأكداً من المكان»** للموقع التقريبي/غير المحدّد.
-- [x] **حالات الواجهة:** تحميل / فراغ / خطأ (إعادة محاولة) / نجاح / أخطاء تحقّق.
-- [x] **الإشعارات** (شاشة عرض؛ منطق المطابقة مؤجّل لـ Phase 4).
-
-## 🗂️ هيكل المشروع (Organization)
+### 🔥 إعداد Firebase (مرة واحدة)
+```bash
+dart pub global activate flutterfire_cli
+npm install -g firebase-tools && firebase login
+flutterfire configure        # ينشئ lib/firebase_options.dart الحقيقي
 ```
-lib/
- ├─ core/            constants.dart · theme.dart · ui_helpers.dart
- ├─ models/          app_user.dart · report.dart
- ├─ data/            mock_data.dart        # بيانات بذرة أولية
- ├─ repositories/    report_repository.dart · auth_repository.dart   # طبقة البيانات
- ├─ state/           app_state.dart        # Provider / ChangeNotifier
- ├─ screens/         login · signup · root_nav · home_feed · create_report
- │                   report_details · my_reports · notifications · profile
- ├─ widgets/         report_card.dart · state_views.dart · kfupm_logo.dart
- └─ main.dart        # AuthGate + تهيئة المستودعات
-test/                repository_test.dart · widget_test.dart
-```
+ثم من [console.firebase.google.com](https://console.firebase.google.com):
+1. فعّل **Authentication → Email/Password**.
+2. أنشئ **Cloud Firestore** (Production mode) وانشر قواعد `firestore.rules`.
 
-## 🧱 إدارة الحالة ومصدر البيانات (State & Data)
-- **الحالة:** **Provider (ChangeNotifier)** عبر `AppState` للحالة المشتركة (المستخدم + البلاغات + الفلتر)، و`setState` للحالة المحلية (التحميل، إظهار كلمة المرور، توسيع الكارت).
-- **مصدر البيانات:** **طبقة Repository** (`ReportRepository` / `AuthRepository` كواجهات abstract) مع تطبيق محلي يحفظ البيانات على الجهاز عبر **`shared_preferences`** (persistence حقيقي، تبقى البيانات بعد إغلاق التطبيق).
-- **خطة Phase 4:** استبدال التطبيق المحلي بـ Firebase (Firestore + Auth + Storage) — يكفي إضافة `FirestoreReportRepository` و`FirebaseAuthRepository` دون تغيير بقية التطبيق، لأن كل شيء يعتمد على الواجهات.
+> ملاحظة: لا نستخدم Firebase Storage (يتطلب خطة مدفوعة). تُخزَّن صور البلاغات **مضغوطة داخل مستند Firestore** لإبقاء التطبيق مجانياً وموثوقاً.
+
+## 🧱 المعمارية والتقنيات
+- **إدارة الحالة:** **Provider (ChangeNotifier)** عبر `AppState` للحالة المشتركة (المستخدم + البلاغات + الفلتر)؛ `setState` للحالة المحلية.
+- **مصدر البيانات/التخزين:** **طبقة Repository** (`ReportRepository` / `AuthRepository` كواجهات abstract) مع تطبيق **Firebase**:
+  - `FirestoreReportRepository` — قراءة/كتابة البلاغات في Cloud Firestore (الصورة مضغوطة ومخزّنة داخل المستند كـ data URI).
+  - `FirebaseAuthRepository` — المصادقة + ملف المستخدم في Firestore.
+  - الفصل بالواجهات يسمح بحقن مستودعات في الذاكرة في الاختبارات دون شبكة.
 
 ## 📦 المكتبات (Packages)
 | المكتبة | الغرض |
 |---|---|
+| firebase_core / firebase_auth / cloud_firestore | التهيئة + المصادقة + قاعدة البيانات السحابية |
 | provider | إدارة الحالة المشتركة |
-| shared_preferences | التخزين المحلي الدائم (طبقة البيانات) |
+| image_picker | التقاط/اختيار صورة البلاغ (كاميرا/معرض) |
 | url_launcher | فتح الاتصال (`tel:`) وواتساب (`wa.me`) |
-| image_picker | التقاط/اختيار صورة البلاغ |
 | google_fonts | الخط العربي (Cairo) |
 | intl · uuid | تنسيق التواريخ · معرّفات فريدة |
-| firebase_core · firebase_auth · cloud_firestore · firebase_storage | مُضافة للاستخدام في Phase 4 |
 
-> صور العيّنة في البطاقات روابط تجريبية من `picsum.photos` (لغرض العرض فقط).
+## 🗂️ هيكل المشروع
+```
+lib/
+ ├─ core/           constants · theme · ui_helpers
+ ├─ models/         app_user · report
+ ├─ repositories/   report_repository (Firestore) · auth_repository (Firebase Auth)
+ ├─ state/          app_state (Provider)
+ ├─ screens/        login · signup · root_nav · home_feed · create_report
+ │                  report_details · my_reports · notifications · profile
+ ├─ widgets/        report_card · state_views · kfupm_logo
+ ├─ firebase_options.dart   # يُولَّد بـ flutterfire configure
+ └─ main.dart       # Firebase.initializeApp + AuthGate
+test/   app_state_test (7) · widget_test (1) · fakes
+firestore.rules
+```
 
-## ⚠️ مشاكل معروفة / أعمال Phase 4 (Known Issues)
-- التخزين محلي على الجهاز (غير مشترك بين الأجهزة بعد) — سيُربط بـ Firestore في Phase 4 ليصبح لحظياً.
-- الإشعارات شاشة عرض فقط؛ منطق مطابقة الصنف وإرسال التنبيه يُنفّذ في Phase 4.
-- تعديل بيانات الملف الشخصي وإرفاق صورة فعلية للبلاغ: واجهات جاهزة، التنفيذ الكامل في Phase 4.
+## 🧪 الاختبار
+```bash
+flutter analyze    # No issues found
+flutter test       # 8 اختبارات ناجحة
+```
+**الاختبار اليدوي للتدفّق الرئيسي:** سجّل دخول/أنشئ حساب → «إبلاغ» (جرّب ترك خانة فاضية للتحقّق، وأرفق صورة) → «نشر البلاغ» → تأكد ظهوره في القائمة وفي «بلاغاتي» → اضغط «وجدته» → أعد تشغيل التطبيق وتأكد بقاء البيانات (Firestore).
 
-## 🤖 AI-Use Disclosure (SWE 463 policy)
-AI tools were used **only** for learning, debugging, and small suggestions (project scaffolding and drafting documentation), as permitted by the course policy. No complete application or unexplained AI-generated code was submitted; every team member understands and can explain the submitted code.
+## ⚠️ حدود معروفة (Known Limitations)
+- الإشعارات شاشة عرض فقط؛ منطق مطابقة الصنف وإرسال التنبيه التلقائي **غير مكتمل** (ميزة اختيارية).
+- الكاميرا تعمل على الأجهزة الحقيقية؛ على الويب يُستخدم اختيار ملف من المعرض.
 
-## 👥 Team
-| Name | ID | Role |
+## 👥 المساهمات (Team)
+| الاسم | الرقم | المساهمة |
 |---|---|---|
-| Omar Alyamani | 202249820 | Team Lead — repositories, state, data model |
-| Abdullah Alshahrani | — | Create Report & Report Details (url_launcher) |
-| Omar Aljughaiman | — | Home feed, filtering & Material 3 RTL theme |
-| Rakan Alseed | — | Auth/Signup, Profile, My Reports, Notifications, docs |
+| Omar Alyamani | 202249820 | المستودعات (Firestore/Auth/Storage)، الحالة، الاختبارات |
+| Abdullah Alshahrani | — | إنشاء البلاغ (صورة حقيقية) + تفاصيل البلاغ (اتصال/واتساب) |
+| Omar Aljughaiman | — | القائمة والتصفية + ثيم Material 3 RTL |
+| Rakan Alseed | — | المصادقة/الحساب + بلاغاتي + الإشعارات + التوثيق |
+
+## 📄 المصادر والإفصاح (Sources & AI Disclosure)
+- Flutter/Dart docs · حزم pub.dev (مذكورة أعلاه، تراخيص BSD/MIT/Apache-2.0) · خط Cairo (OFL) · أيقونات Material (Flutter).
+- **AI-Use Disclosure:** استُخدمت أدوات الذكاء الاصطناعي **فقط** للتعلّم والتصحيح واقتراحات صغيرة وصياغة التوثيق، وفق سياسة المقرر. لم يُقدَّم تطبيق كامل مولّد بالـ AI، وكل عضو يفهم ويستطيع شرح الكود الذي كتبه.

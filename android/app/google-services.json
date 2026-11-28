@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "672048882123",
+    "project_id": "mawjod-bea8b",
+    "storage_bucket": "mawjod-bea8b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:672048882123:android:07847395507dd479fa564e",
+        "android_client_info": {
+          "package_name": "edu.kfupm.mawjod"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDMIK52UsyEzmH1k0SkXNu-VZ3XQCAy9Vg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

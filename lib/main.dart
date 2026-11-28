@@ -1,8 +1,10 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
 import 'core/theme.dart';
+import 'firebase_options.dart';
 import 'repositories/auth_repository.dart';
 import 'repositories/report_repository.dart';
 import 'screens/login_screen.dart';
@@ -10,22 +12,30 @@ import 'screens/root_nav.dart';
 import 'state/app_state.dart';
 import 'widgets/kfupm_logo.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const MawjodApp());
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  runApp(MawjodApp(
+    authRepository: FirebaseAuthRepository(),
+    reportRepository: FirestoreReportRepository(),
+  ));
 }
 
 class MawjodApp extends StatelessWidget {
-  const MawjodApp({super.key});
+  final AuthRepository authRepository;
+  final ReportRepository reportRepository;
+
+  const MawjodApp({
+    super.key,
+    required this.authRepository,
+    required this.reportRepository,
+  });
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      // طبقة المستودعات المحلية (تُستبدل بـ Firebase في Phase 4).
-      create: (_) => AppState(
-        auth: LocalAuthRepository(),
-        reports: LocalReportRepository(),
-      )..bootstrap(),
+      create: (_) =>
+          AppState(auth: authRepository, reports: reportRepository)..bootstrap(),
       child: MaterialApp(
         title: 'موجود',
         debugShowCheckedModeBanner: false,

@@ -115,20 +115,20 @@ class _Banner extends StatelessWidget {
       ),
     );
     if (report.imageUrl.isEmpty) return fallback;
+    final bytes = dataImageBytes(report.imageUrl);
+    if (bytes != null) {
+      return Image.memory(bytes,
+          height: 220,
+          width: double.infinity,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => fallback);
+    }
     return Image.network(
       report.imageUrl,
       height: 220,
       width: double.infinity,
       fit: BoxFit.cover,
-      loadingBuilder: (context, child, progress) {
-        if (progress == null) return child;
-        return Container(
-          height: 220,
-          color: Colors.grey.shade100,
-          child: const Center(child: CircularProgressIndicator()),
-        );
-      },
-      errorBuilder: (context, error, stack) => fallback,
+      errorBuilder: (_, _, _) => fallback,
     );
   }
 }

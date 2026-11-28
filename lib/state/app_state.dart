@@ -7,8 +7,9 @@ import '../repositories/report_repository.dart';
 
 /// الحالة المشتركة للتطبيق (Provider / ChangeNotifier).
 ///
-/// تعتمد على طبقة المستودعات (Repository) لقراءة/كتابة البيانات،
-/// فيسهل استبدال المصدر المحلي بـ Firebase في Phase 4 دون تغيير الواجهات.
+/// تعتمد على طبقة المستودعات (Repository) لقراءة/كتابة البيانات عبر
+/// Firebase (Firestore + Auth + Storage)، مع إمكانية استبدال المصدر في
+/// الاختبارات بتطبيق في الذاكرة دون تغيير الشاشات.
 class AppState extends ChangeNotifier {
   final AuthRepository auth;
   final ReportRepository reports;
@@ -46,6 +47,12 @@ class AppState extends ChangeNotifier {
     _currentUser = await auth.signUp(
         name: name, email: email, phone: phone, password: password);
     await loadReports();
+    notifyListeners();
+  }
+
+  Future<void> updateProfile(
+      {required String name, required String phone}) async {
+    _currentUser = await auth.updateProfile(name: name, phone: phone);
     notifyListeners();
   }
 

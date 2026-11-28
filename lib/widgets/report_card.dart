@@ -129,30 +129,19 @@ class ReportThumbnail extends StatelessWidget {
 
     if (report.imageUrl.isEmpty) return fallback;
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
-      child: Image.network(
-        report.imageUrl,
-        width: s,
-        height: s,
-        fit: BoxFit.cover,
-        loadingBuilder: (context, child, progress) {
-          if (progress == null) return child;
-          return Container(
+    final bytes = dataImageBytes(report.imageUrl);
+    final image = bytes != null
+        ? Image.memory(bytes,
             width: s,
             height: s,
-            color: Colors.grey.shade100,
-            child: const Center(
-              child: SizedBox(
-                width: 20,
-                height: 20,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
-            ),
-          );
-        },
-        errorBuilder: (context, error, stack) => fallback,
-      ),
-    );
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => fallback)
+        : Image.network(report.imageUrl,
+            width: s,
+            height: s,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => fallback);
+
+    return ClipRRect(borderRadius: BorderRadius.circular(12), child: image);
   }
 }
