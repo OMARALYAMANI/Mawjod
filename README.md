@@ -87,9 +87,9 @@ flutter test       # 8 اختبارات ناجحة
 | الاسم | الرقم | المساهمة |
 |---|---|---|
 | Omar Alyamani | 202249820 | المستودعات (Firestore/Auth/Storage)، الحالة، الاختبارات |
-| Abdullah Alshahrani | — | إنشاء البلاغ (صورة حقيقية) + تفاصيل البلاغ (اتصال/واتساب) |
-| Omar Aljughaiman | — | القائمة والتصفية + ثيم Material 3 RTL |
-| Rakan Alseed | — | المصادقة/الحساب + بلاغاتي + الإشعارات + التوثيق |
+| Abdullah Alshahrani | 202173050 | إنشاء البلاغ (صورة حقيقية) + تفاصيل البلاغ (اتصال/واتساب) |
+| Omar Aljughaiman | 202172810  | القائمة والتصفية + ثيم Material 3 RTL |
+| Rakan Alseed | 202181250 | المصادقة/الحساب + بلاغاتي + الإشعارات + التوثيق |
 
 ## 📄 المصادر والإفصاح (Sources & AI Disclosure)
 - Flutter/Dart docs · حزم pub.dev (مذكورة أعلاه، تراخيص BSD/MIT/Apache-2.0) · خط Cairo (OFL) · أيقونات Material (Flutter).
